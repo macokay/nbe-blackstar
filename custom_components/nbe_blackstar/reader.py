@@ -79,6 +79,20 @@ class NbeReader:
                 items[key] = val
         return items
 
+    def discover(self):
+        # broadcast discovery by serial number: the controller answers from its current address,
+        # so a new DHCP lease can be found without the user typing the IP. Returns the IP or None.
+        pincode, port, _ip, serial = self._args
+        try:
+            proxy = self._factory.discover(pincode, port, serial)
+        except Exception as e:
+            log.warning("Controller discovery by serial number failed: %s", type(e).__name__)
+            return None
+        try:
+            return proxy.addr[0]
+        finally:
+            proxy.s.close()
+
     def read_firmware(self):
         # sw_versions lists newest first: "<date>,<version>,<flag>"
         try:

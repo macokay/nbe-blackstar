@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.16
+- The controller is found again after it gets a new IP address (for example after a router restart). When it stops answering, the integration searches for it by serial number with a broadcast, at most every 10 minutes, and stores the new address. Tested on a live controller: the broadcast answers with `Serial=…;IP=…`.
+- Reconfigure: the controller address and port can be changed under Settings > Devices & services > NBE Black Star > Reconfigure. The silo estimate and history are kept. Removing and re-adding the integration would delete the silo estimate.
+
 ## 0.0.15
 - Release workflow: when the GitHub release for the tag already exists, the release step keeps it and succeeds, instead of failing with HTTP 422. The image build and push are unchanged.
 
