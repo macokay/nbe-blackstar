@@ -1,4 +1,4 @@
-FROM python:3.14-alpine@sha256:a18b20ad69e74df6cf6d2e1b1a260d7a1ecf5380fd83b310f83ba88c461cf894
+FROM python:3.14-alpine@sha256:612257d84643cd0004760235eac1b33ca0b4b7d45910a9644033020e9a316487
 
 # hash-pinned runtime dependencies (paho-mqtt 2.x uses the VERSION2 callback API)
 COPY requirements.txt /tmp/requirements.txt
