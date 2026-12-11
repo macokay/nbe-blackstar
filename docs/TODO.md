@@ -13,9 +13,9 @@ Status: under development. Read-only. Items here are open work, not promises. Se
 - [ ] Verify the multi-arch image on real arm64 hardware. CI already imports the arm64 image under QEMU.
 
 ## Blocked on the controller vendor
-- [ ] Operating state text (`state` codes). Known from observation: 20 = no-fuel alarm, 2 = start-up, 7 = burning, 9 = standby. The rest need the vendor.
+- [ ] Operating state text (`state` codes). Known from observation: 20 = no-fuel alarm, 2 = start-up, 7 = burning, 9 = standby, 0 and 5 seen briefly. 11 = a stop of unknown cause (8 hours on 2026-12-04, pellets in the silo). The rest need the vendor.
 - [ ] `event_log` decoder: event codes are not documented.
-- [x] `off_on_alarm` alarm decoding: the alarm is on for operating state 20; the raw flag is kept as an attribute. Open: record the raw value during the next alarm to confirm.
+- [x] `off_on_alarm` alarm decoding: the alarm is on for operating state 20; the raw flag is kept as an attribute. Raw value seen: 1 while burning, 0 on standby, 2 during the state 11 stop. Open: decide whether raw 2 should turn the alarm on.
 - [ ] Controller firmware fix for DHCP (some controllers send DHCP requests to UDP port 53 instead of 67).
 
 ## Write support (not started)

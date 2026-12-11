@@ -185,7 +185,7 @@ The controller is read every 60 seconds by default (configurable). A missed read
 - [e1z0/nbe-blackstar-homeassistant](https://github.com/e1z0/nbe-blackstar-homeassistant) — the original integration
 - Anders Nylund — protocol reverse engineering (2013)
 
-More: [CHANGELOG](docs/CHANGELOG.md), [roadmap](docs/TODO.md), [contributing](.github/CONTRIBUTING.md), [security](.github/SECURITY.md), [credits](docs/CREDITS.md).
+More: [field report](docs/field-report.md), [CHANGELOG](docs/CHANGELOG.md), [roadmap](docs/TODO.md), [contributing](.github/CONTRIBUTING.md), [security](.github/SECURITY.md), [credits](docs/CREDITS.md).
 
 ---
 
