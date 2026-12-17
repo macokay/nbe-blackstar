@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.16.1
+
+### Fixed
+- Runtime dependency update: pycryptodome 4.4.0 to 4.5.0.
+- Versions now have four numbers, `A.B.C.D`. The release workflow takes `vA.B.C.D` tags and the image gets matching tags (`0.0.16.1` and `0.0`). Earlier `v0.0.x` releases count as `0.0.x.0`.
+
+### Security
+- Docker image: `sqlite-libs` is upgraded to 3.54.1-r1 (CVE-2026-119586, arbitrary command execution through `.recover`), on top of the newer `python:3.14-alpine` base image.
+
 ## 0.0.16
 - The controller is found again after it gets a new IP address (for example after a router restart). When it stops answering, the integration searches for it by serial number with a broadcast, at most every 10 minutes, and stores the new address. Tested on a live controller: the broadcast answers with `Serial=…;IP=…`.
 - Reconfigure: the controller address and port can be changed under Settings > Devices & services > NBE Black Star > Reconfigure. The silo estimate and history are kept. Removing and re-adding the integration would delete the silo estimate.

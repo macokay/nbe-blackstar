@@ -33,7 +33,7 @@ Conventional Commits: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Impera
 
 ## Releases
 
-Maintainers tag `vX.Y.Z` (patch bumps by default). The release workflow checks that the tag matches `__version__`, runs CI, publishes a multi-arch image to GHCR and creates the GitHub release.
+Maintainers tag `vA.B.C.D`: four numbers, raise one and set the ones after it to 0 (`0.0.0.1` bug fix or dependency update, `0.0.1.0` new behaviour without action, `0.1.0.0` large new area, `1.0.0.0` the user must act). `scripts/check_version.py` enforces this in CI and checks that the top section of `docs/CHANGELOG.md` has the same number. The release workflow checks that the tag matches `__version__` and `manifest.json`, runs CI, publishes a multi-arch image to GHCR and creates the GitHub release.
 
 ## License
 
