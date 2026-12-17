@@ -19,7 +19,7 @@ Thanks for helping. This project reads values from NBE pellet burner controllers
    .venv/bin/ruff check src tests
    .venv/bin/pytest
    ```
-   `requirements.in` and `requirements-dev.in` hold the direct dependencies and are the source. `requirements.txt` and `requirements-dev.txt` are generated from them and hash-pinned; CI and the Docker image install from them with `--require-hashes`. After changing a pin in a `.in` file, regenerate with `pip-compile --generate-hashes --strip-extras -o requirements.txt requirements.in` (and `-o requirements-dev.txt requirements-dev.in`). Dependabot bumps the hash-pinned `.txt` files; if it leaves the `.in` pin behind, update that pin to match.
+   `requirements.in` and `requirements-dev.in` hold the direct dependencies and are the source. `requirements.txt` and `requirements-dev.txt` are generated from them and hash-pinned; CI and the Docker image install from them with `--require-hashes`. After changing a pin in a `.in` file, regenerate with `pip-compile --generate-hashes --strip-extras -o requirements.txt requirements.in` (and `-o requirements-dev.txt requirements-dev.in`). Dependabot bumps the hash-pinned `.txt` files; if it leaves the `.in` pin behind, update that pin to match. For a Dependabot pip pull request whose hashes are not regenerated, check out its branch and run `uv pip compile --no-build --generate-hashes --python-version 3.14 --strip-extras --no-header requirements.in -o requirements.txt` (and the same for `requirements-dev.in`), keeping the `pip-compile` header lines at the top of each `.txt`, then push to the branch.
 4. Update `CHANGELOG.md`.
 5. Open a pull request. Squash merge is used. Keep one logical change per pull request.
 
