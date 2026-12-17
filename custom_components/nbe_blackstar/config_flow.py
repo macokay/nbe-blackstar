@@ -81,6 +81,38 @@ class NbeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
 
+    async def async_step_reconfigure(self, user_input=None):
+        # change the controller address (it moves when the router hands out a new DHCP lease)
+        # without removing the integration, which would also drop the silo estimate
+        entry = self._get_reconfigure_entry()
+        errors = {}
+        if user_input is not None:
+            errors = validate_input(
+                user_input[CONF_HOST], entry.data[CONF_SERIAL], entry.data[CONF_PINCODE], user_input[CONF_PORT]
+            )
+            if not errors:
+                try:
+                    await self.hass.async_add_executor_job(
+                        _try_connect,
+                        user_input[CONF_HOST],
+                        entry.data[CONF_SERIAL],
+                        entry.data[CONF_PINCODE],
+                        user_input[CONF_PORT],
+                    )
+                except Exception:
+                    errors["base"] = "cannot_connect"
+            if not errors:
+                return self.async_update_reload_and_abort(
+                    entry, data_updates={CONF_HOST: user_input[CONF_HOST], CONF_PORT: user_input[CONF_PORT]}
+                )
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_HOST, default=entry.data[CONF_HOST]): str,
+                vol.Required(CONF_PORT, default=entry.data.get(CONF_PORT, DEFAULT_PORT)): int,
+            }
+        )
+        return self.async_show_form(step_id="reconfigure", data_schema=schema, errors=errors)
+
     @staticmethod
     @callback
     def async_get_options_flow(config_entry):

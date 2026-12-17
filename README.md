@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hacs/integration">
-    <img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom" />
+  <a href="https://www.home-assistant.io/integrations/marketplace/">
+    <img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg" alt="Home Assistant Marketplace: custom repository" />
   </a>
   <a href="https://github.com/macokay/nbe-blackstar/releases">
     <img src="https://img.shields.io/github/v/release/macokay/nbe-blackstar" alt="GitHub release" />
@@ -59,15 +59,18 @@
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### Automatic — via HACS
+### Automatic — via the Marketplace
 
-1. Open **HACS** in Home Assistant.
-2. Go to **Integrations** → three-dot menu (⋮) → **Custom repositories**.
-3. Add `https://github.com/macokay/nbe-blackstar` as **Integration**.
-4. Search for **NBE Black Star** and click **Download**.
+1. In Home Assistant, go to **Settings → Marketplace**.
+2. Select **Add from link** in the upper right corner.
+3. Enter `https://github.com/macokay/nbe-blackstar` and select **Add**. Home Assistant asks you to connect a GitHub account the first time.
+4. Open **NBE Black Star** in the list and select **Install**.
 5. Restart Home Assistant.
+
+On Home Assistant older than 2026.11, use HACS instead: add `https://github.com/macokay/nbe-blackstar` as a custom repository of type **Integration**, then download **NBE Black Star** and restart.
 
 ### Manual
 
@@ -78,6 +81,8 @@
 ### Alternative — Docker / MQTT bridge
 
 For MQTT, or a system other than Home Assistant, see [docs/docker.md](docs/docker.md). **Use one, never both against the same controller.** The controller answers one client at a time.
+
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
@@ -161,7 +166,7 @@ The controller is read every 60 seconds by default (configurable). A missed read
 
 ## Updating
 
-**Via HACS:** HACS will notify you when an update is available. Click **Update** on the integration card.
+**Via the Marketplace:** New versions appear under **Settings → Updates**. Restart Home Assistant after the update.
 
 **Manual:** Replace the `custom_components/nbe_blackstar` folder with the new version and restart Home Assistant.
 
@@ -185,7 +190,7 @@ The controller is read every 60 seconds by default (configurable). A missed read
 - [e1z0/nbe-blackstar-homeassistant](https://github.com/e1z0/nbe-blackstar-homeassistant) — the original integration
 - Anders Nylund — protocol reverse engineering (2013)
 
-More: [CHANGELOG](docs/CHANGELOG.md), [roadmap](docs/TODO.md), [contributing](.github/CONTRIBUTING.md), [security](.github/SECURITY.md), [credits](docs/CREDITS.md).
+More: [field report](docs/field-report.md), [CHANGELOG](docs/CHANGELOG.md), [roadmap](docs/TODO.md), [contributing](.github/CONTRIBUTING.md), [security](.github/SECURITY.md), [credits](docs/CREDITS.md).
 
 ---
 

@@ -3,6 +3,7 @@ import logging
 import time
 from datetime import timedelta
 
+from homeassistant.const import CONF_HOST
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity, DataUpdateCoordinator, UpdateFailed
@@ -24,6 +25,8 @@ log = logging.getLogger(__name__)
 
 MAX_FAILURES = 3
 RETRY_DELAY = 2
+# a broadcast search for the controller by serial number, at most this often while it is unreachable
+REDISCOVER_EVERY = 600
 
 
 class NbeCoordinator(DataUpdateCoordinator):
@@ -34,6 +37,7 @@ class NbeCoordinator(DataUpdateCoordinator):
         self.hopper = hopper
         self._store = store
         self._saved_at = 0.0
+        self._rediscovered_at = 0.0
         self._failures = 0
 
     async def _async_update_data(self):
@@ -45,12 +49,27 @@ class NbeCoordinator(DataUpdateCoordinator):
             if self.data is not None and self._failures < MAX_FAILURES:
                 log.debug("Controller poll failed (%d in a row): %s", self._failures, type(err).__name__)
                 return self.data
+            await self._rediscover()
             raise UpdateFailed(f"Unable to query controller: {type(err).__name__}") from err
         self._failures = 0
         if self.firmware is None:
             await self._retry_firmware()
         self._track_silo(data)
         return data
+
+    async def _rediscover(self):
+        # the controller gets its address by DHCP; after a router restart it can move. Find it by
+        # serial number and store the new address, which reloads the integration with it.
+        now = time.time()
+        if now - self._rediscovered_at < REDISCOVER_EVERY:
+            return
+        self._rediscovered_at = now
+        ip = await self.hass.async_add_executor_job(self.reader.discover)
+        host = self.config_entry.data[CONF_HOST]
+        if ip is None or ip == host:
+            return
+        log.warning("Controller moved from %s to %s, updating the integration", host, ip)
+        self.hass.config_entries.async_update_entry(self.config_entry, data={**self.config_entry.data, CONF_HOST: ip})
 
     def _track_silo(self, data):
         counter = as_number(data.get(COUNTER_RESOURCE))
