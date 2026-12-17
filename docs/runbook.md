@@ -22,7 +22,7 @@ See [docker.md](docker.md). Logs: `journalctl -u nbe -f`.
 2. Entities update in Home Assistant, and no `Value error` appears in its log.
 3. The retained `<device-id>/bridge/state` topic is `online`.
 
-## Moving from the bridge to the HACS integration
+## Moving from the bridge to the Home Assistant integration
 
 Only one of them may run against the controller.
 

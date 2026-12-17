@@ -1,6 +1,6 @@
 # Docker / MQTT bridge
 
-Use the bridge if you want MQTT, or a system other than Home Assistant (OpenHAB, ioBroker, Node-RED). For Home Assistant, the HACS integration in the [README](../README.md) is the recommended install.
+Use the bridge if you want MQTT, or a system other than Home Assistant (OpenHAB, ioBroker, Node-RED). For Home Assistant, the Home Assistant integration in the [README](../README.md) is the recommended install.
 
 **Use one, never both against the same controller.** The controller answers one client at a time. Two clients cause request errors and duplicate entities.
 
@@ -23,7 +23,7 @@ Entities appear through MQTT discovery under the device name from your configura
 
 A bridge that ran before the English ids keeps its MQTT topics and discovery `unique_id`, so its existing entities keep their ids in Home Assistant. Only a new install gets the English ids. The setting `NBE_LANG` is gone.
 
-The pellet silo estimate (pellets left, days left, refill reminder, refill and calibrate controls) is only in the HACS integration. The bridge does not publish it.
+The pellet silo estimate (pellets left, days left, refill reminder, refill and calibrate controls) is only in the Home Assistant integration. The bridge does not publish it.
 
 ## Configuration
 
@@ -57,4 +57,4 @@ Copy `.env.local.example` to `.env.local`, fill in the secrets, and keep it out 
 4. Install the runtime: `python3 -m venv /opt/nbe/venv && /opt/nbe/venv/bin/pip install -r requirements.txt`
 5. Copy `deploy/nbe.service` to `/etc/systemd/system/`, then `systemctl enable --now nbe`.
 
-Operations, rollback and moving to the HACS integration: [runbook.md](runbook.md).
+Operations, rollback and moving to the Home Assistant integration: [runbook.md](runbook.md).
