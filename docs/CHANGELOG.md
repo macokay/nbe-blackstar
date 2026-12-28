@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.16.2
+
+### Fixed
+- Docker image: runtime dependency update, pycryptodome 4.5.0 to 4.8.0. The Home Assistant integration is unchanged.
+
+### Security
+- Docker image: `busybox`, `busybox-binsh` and `ssl_client` are upgraded (CVE-2026-124747).
+
 ## 0.0.16.1
 
 ### Fixed
