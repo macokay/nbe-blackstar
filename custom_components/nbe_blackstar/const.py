@@ -8,11 +8,14 @@ CONF_PORT = "port"
 CONF_SCAN_INTERVAL = "scan_interval"
 CONF_HOPPER_CAPACITY = "hopper_capacity_kg"
 CONF_COUNTER_FACTOR = "counter_factor"
+CONF_SAFETY_MARGIN = "safety_margin_kg"
 
 CONF_DEVICE_NAME = "device_name"
 DEFAULT_DEVICE_NAME = "NBE Black Star"
 DEFAULT_PORT = 8483
 DEFAULT_SCAN_INTERVAL = 60
+# two dry runs came with 11 and 14 kg still in the estimate
+DEFAULT_SAFETY_MARGIN = 12
 
 ENERGY_FILE = "nbe_blackstar_energy_{serial}.json"
 HOPPER_STORE = "nbe_blackstar_hopper_{serial}"

@@ -10,16 +10,18 @@ from .const import (
     CONF_HOPPER_CAPACITY,
     CONF_PINCODE,
     CONF_PORT,
+    CONF_SAFETY_MARGIN,
     CONF_SCAN_INTERVAL,
     CONF_SERIAL,
     DEFAULT_DEVICE_NAME,
     DEFAULT_PORT,
+    DEFAULT_SAFETY_MARGIN,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
 
 
-def _options_schema(interval, capacity, factor):
+def _options_schema(interval, capacity, factor, margin):
     # optional fields: a suggested value (not a default), so clearing the field removes the setting
     return {
         vol.Required(CONF_SCAN_INTERVAL, default=interval): vol.All(int, vol.Range(min=10, max=3600)),
@@ -29,6 +31,7 @@ def _options_schema(interval, capacity, factor):
         vol.Optional(CONF_COUNTER_FACTOR, description=_suggest(factor)): vol.All(
             vol.Coerce(float), vol.Range(min=0.8, max=2.0)
         ),
+        vol.Required(CONF_SAFETY_MARGIN, default=margin): vol.All(vol.Coerce(float), vol.Range(min=0, max=200)),
     }
 
 
@@ -129,6 +132,7 @@ class NbeOptionsFlow(config_entries.OptionsFlow):
                 options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
                 options.get(CONF_HOPPER_CAPACITY),
                 options.get(CONF_COUNTER_FACTOR),
+                options.get(CONF_SAFETY_MARGIN, DEFAULT_SAFETY_MARGIN),
             )
         )
         return self.async_show_form(step_id="init", data_schema=schema)

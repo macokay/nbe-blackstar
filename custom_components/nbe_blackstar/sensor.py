@@ -55,6 +55,7 @@ class HopperLevelSensor(HopperEntity, SensorEntity):
             "counter_factor": round(hopper.factor, 3),
             "last_refill": hopper.last_refill,
             "capacity_kg": hopper.capacity_kg,
+            "safety_margin_kg": hopper.margin_kg,
         }
 
 

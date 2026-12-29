@@ -131,6 +131,21 @@ async def test_new_installs_get_english_ids_for_the_silo_entities(hass, fake_con
         assert hass.states.get(entity_id) is not None, entity_id
 
 
+async def test_safety_margin_defaults_to_12_and_can_be_turned_off(hass, fake_controller):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await async_setup_component(hass, "nbe_blackstar", {})
+    await hass.async_block_till_done()
+    assert hass.data["nbe_blackstar"][entry.entry_id].hopper.margin_kg == 12
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {"scan_interval": 60, "safety_margin_kg": 0})
+    await hass.async_block_till_done()
+
+    assert result["type"] == "create_entry"
+    assert hass.data["nbe_blackstar"][entry.entry_id].hopper.margin_kg == 0
+
+
 async def test_device_name_comes_from_config(hass, fake_controller):
     entry = MockConfigEntry(
         domain="nbe_blackstar",
