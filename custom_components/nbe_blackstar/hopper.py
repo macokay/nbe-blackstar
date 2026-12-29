@@ -23,10 +23,12 @@ MIN_KG_PER_DAY = 0.05
 
 
 class Hopper:
-    def __init__(self, data=None, capacity_kg=None, factor_override=None):
+    def __init__(self, data=None, capacity_kg=None, factor_override=None, margin_kg=0.0):
         data = data or {}
         self.capacity_kg = capacity_kg
         self.factor_override = factor_override
+        # kg of the estimate that days_left and low() do not count on
+        self.margin_kg = margin_kg
         self.level_kg = _opt_float(data.get("level_kg"))
         self.counter_last = _opt_float(data.get("counter_last"))
         self.counter_refill = _opt_float(data.get("counter_refill"))
@@ -90,12 +92,12 @@ class Hopper:
         kg_per_day = (c1 - c0) / span * 86400 / self.factor
         if kg_per_day < MIN_KG_PER_DAY:
             return None
-        return self.level_kg / kg_per_day
+        return max(0.0, self.level_kg - self.margin_kg) / kg_per_day
 
     def low(self, threshold_days=2.0):
         if self.level_kg is None:
             return None
-        if self.level_kg <= 0:
+        if self.level_kg <= self.margin_kg:
             return True
         days = self.days_left()
         return days is not None and days < threshold_days

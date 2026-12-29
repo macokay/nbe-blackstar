@@ -13,8 +13,10 @@ from .const import (
     CONF_HOPPER_CAPACITY,
     CONF_PINCODE,
     CONF_PORT,
+    CONF_SAFETY_MARGIN,
     CONF_SCAN_INTERVAL,
     CONF_SERIAL,
+    DEFAULT_SAFETY_MARGIN,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     ENERGY_FILE,
@@ -40,7 +42,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     saved = await store.async_load() or {}
     capacity = entry.options.get(CONF_HOPPER_CAPACITY) or None
     factor = entry.options.get(CONF_COUNTER_FACTOR)
-    hopper = Hopper(saved, capacity_kg=capacity, factor_override=factor)
+    margin = entry.options.get(CONF_SAFETY_MARGIN, DEFAULT_SAFETY_MARGIN)
+    hopper = Hopper(saved, capacity_kg=capacity, factor_override=factor, margin_kg=margin)
     interval = entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
     coordinator = NbeCoordinator(hass, entry, reader, interval, hopper, store)
     coordinator.firmware = await hass.async_add_executor_job(reader.read_firmware)

@@ -111,6 +111,7 @@ Post-setup options are available via **Configure** on the integration card:
 | Seconds between reads | How often the controller is read (10 to 3600) | 60 |
 | Silo capacity (kg) | Optional, for the pellet silo estimate | Empty |
 | Counter factor | Optional override of the learned counter factor. Use 1.0 once the auger is calibrated on the controller | Learned |
+| Safety margin (kg) | Part of the estimate that Days left and Refill soon do not count on. 0 turns it off | 12 |
 
 ---
 
@@ -146,8 +147,8 @@ Post-setup options are available via **Configure** on the integration card:
 | `binary_sensor.nbe_floor_pump` | | Floor pump |
 | `binary_sensor.nbe_alarm` | | Alarm, on in the no-fuel alarm (see below) |
 | `sensor.nbe_pellets_left` | kg | Estimated pellets left in the silo |
-| `sensor.nbe_days_left` | days | Days left at the recent burn rate |
-| `binary_sensor.nbe_refill_soon` | | Refill soon: under 2 days left, or the estimate is zero |
+| `sensor.nbe_days_left` | days | Days left at the recent burn rate, not counting the safety margin |
+| `binary_sensor.nbe_refill_soon` | | Refill soon: under 2 days left, or the estimate is down to the safety margin |
 | `number.nbe_refill_amount` | kg | Amount for the next refill record (default 144) |
 | `number.nbe_calibrate_silo_level` | kg | Set the current silo level |
 | `button.nbe_register_refill` | | Register a refill |

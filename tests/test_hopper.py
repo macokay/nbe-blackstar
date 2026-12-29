@@ -94,6 +94,24 @@ def test_days_left_uses_recent_burn_rate():
     assert h.days_left() == pytest.approx((100 - 16) / 16, rel=0.05)
 
 
+def test_safety_margin_shortens_days_left_but_not_the_level():
+    plain, careful = Hopper(), Hopper(margin_kg=12)
+    for h in (plain, careful):
+        h.refill(100, counter=0.0, now=0)
+        h.update(10 * hopper.DEFAULT_FACTOR, alarm=False, now=86400)
+    assert careful.level_kg == pytest.approx(plain.level_kg)
+    assert plain.days_left() == pytest.approx(9.0)
+    assert careful.days_left() == pytest.approx(7.8)
+
+
+def test_silo_at_the_safety_margin_is_low():
+    h = Hopper(margin_kg=12)
+    h.set_level(12, counter=0.0, now=0)
+    assert h.low() is True
+    h.set_level(13, counter=0.0, now=1)
+    assert h.low() is False
+
+
 def test_days_left_needs_six_hours_of_data():
     h = Hopper()
     h.refill(100, counter=0.0, now=0)

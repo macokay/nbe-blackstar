@@ -1,3 +1,3 @@
 """NBE Black Star (Blackstar+, RTB) pellet burner bridge for Home Assistant."""
 
-__version__ = "0.0.16.2"
+__version__ = "0.0.17.0"

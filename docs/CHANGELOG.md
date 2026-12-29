@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.17.0
+
+### Added
+- Silo safety margin, a new option that is 12 kg by default. `Days left` and `Refill soon` do not count on that part of the estimate, so the warning comes earlier. Twice the silo ran dry with 11 and 14 kg still showing. `Pellets left`, calibration and the learned counter factor are unchanged. Set it to 0 for the old behaviour.
+
+### Changed
+- After the update `Days left` reads lower, by the margin divided by the daily use.
+
 ## 0.0.16.2
 
 ### Fixed
